@@ -26,7 +26,6 @@ Nhiều dòng: /* chú thích nhiều dòng */
 /*
  * đây là chú thích nhiều dòng
  */
-
 ## 1.3 Cấu trúc điều khiển
 PHP hỗ trợ đầy đủ các cấu trúc điều khiển như các ngôn ngữ lập trình phổ biến khác:
 
@@ -104,7 +103,6 @@ Có thể có hoặc không tham số.
 Có thể trả về giá trị bằng return.
 
 PHP cũng hỗ trợ hàm ẩn danh (anonymous functions) và các hàm callback.
-
 ## 1.5 Vai trò của PHP trong phát triển ứng dụng Web
 PHP giữ vai trò cốt lõi trong lập trình web phía server, cụ thể:
 
