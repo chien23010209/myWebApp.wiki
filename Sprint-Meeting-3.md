@@ -5,7 +5,7 @@ Route trong thiết kế web là quá trình xác định cách ứng dụng x�
 
 Tóm lại: Route giúp xác định URL nào sẽ được ánh xạ tới đâu và khi người dùng gửi yêu cầu (request), hệ thống sẽ trả về cái gì (view, dữ liệu, etc.).
 
-2. Cấu Trúc Route trong Laravel
+. Cấu Trúc Route trong Laravel
 
 Laravel hỗ trợ nhiều phương thức route khác nhau để xử lý các yêu cầu. Các loại route phổ biến là:
 
@@ -57,7 +57,7 @@ Route::get('/products/{id}', 'ProductController@show');
 
 URL /products/{id} sẽ gọi phương thức show() trong ProductController và id sẽ là tham số động (mã sản phẩm) trong URL.
 
-3. Middleware trong Route
+ Middleware trong Route
 
 Middleware là các lớp xử lý nằm giữa yêu cầu HTTP và các phương thức controller. Middleware giúp kiểm tra và xử lý các yêu cầu trước khi chúng được chuyển đến controller hoặc sau khi chúng được trả về từ controller.
 
@@ -69,4 +69,40 @@ Route::get('/dashboard', function () {
 Giải Thích:
 
 Middleware auth sẽ kiểm tra xem người dùng đã đăng nhập hay chưa. Nếu chưa, họ sẽ bị chuyển hướng đến trang đăng nhập.
-3 Coment
+# 2. code
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+// Demo hiển thị tất cả các nút điều hướng
+Route::get('/demo', function () {
+    return '
+        <h1>Demo Web Bán Hàng</h1>
+        <ul>
+            <li><a href="/">Trang chủ</a></li>
+            <li><a href="/products">Danh sách sản phẩm</a></li>
+            <li><a href="/products/1">Chi tiết sản phẩm (ID=1)</a></li>
+            <li><a href="/cart">Giỏ hàng</a></li>
+            <li><a href="/checkout">Thanh toán</a></li>
+        </ul>
+    ';
+});
+
+// Trang chủ
+Route::get('/', fn() => "Đây là Trang chủ");
+
+// Danh sách sản phẩm
+Route::get('/products', fn() => "Đây là Danh sách sản phẩm");
+
+// Chi tiết sản phẩm
+Route::get('/products/{id}', fn($id) => "Chi tiết sản phẩm có ID: " . $id);
+
+// Giỏ hàng
+Route::get('/cart', fn() => "Đây là Giỏ hàng");
+
+// Thanh toán
+Route::get('/checkout', fn() => "Đây là Trang thanh toán");
+
+
+# # 3 Coment
+<img width="1904" height="339" alt="image" src="https://github.com/user-attachments/assets/4575963f-68c0-4878-93e7-681db97320e9" />
