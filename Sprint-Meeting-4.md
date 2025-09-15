@@ -286,3 +286,57 @@ Dữ liệu trong databaseseed
 Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
 
    INFO  Seeding database. 
+# Review
+## Controller
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Fruit;
+use Illuminate\Http\Request;
+
+class FruitController extends Controller
+{
+    public function index()
+    {
+        $fruits = Fruit::all(); // ORM lấy từ DB
+        return view('fruits', compact('fruits'));
+    }
+}
+
+## View
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Danh sách trái cây</title>
+</head>
+<body>
+    <h1>Danh sách trái cây (ORM)</h1>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>Tên trái cây</th>
+            <th>Giá (VNĐ)</th>
+        </tr>
+        @foreach($fruits as $fruit)
+            <tr>
+                <td>{{ $fruit->id }}</td>
+                <td>{{ $fruit->name }}</td>
+                <td>{{ number_format($fruit->price, 0, ',', '.') }}</td>
+            </tr>
+        @endforeach
+    </table>
+</body>
+</html>
+
+## Route
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\FruitController;
+
+Route::get('/fruits', [FruitController::class, 'index']);
+
+## Screenshot
+<img width="944" height="336" alt="image" src="https://github.com/user-attachments/assets/cbc71a4e-906b-4623-b2d0-30957256f45f" />
