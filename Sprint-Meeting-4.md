@@ -172,3 +172,117 @@ php artisan db:seed
 <!--EndFragment-->
 </body>
 </html>
+# User Story 8: Migration
+## Miêu tả
+Migration (di chuyển, chuyển đổi) là quá trình chuyển dữ liệu, hệ thống, hoặc nền tảng từ nơi này sang nơi khác — thường với mục tiêu nâng cấp, tối ưu, hoặc thay đổi công nghệ.
+## Code
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        // Bảng users (giữ nguyên)
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('password');
+            $table->rememberToken();
+            $table->timestamps();
+        });
+
+        // Bảng fruits - thông tin các loại trái cây
+        Schema::create('fruits', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');              // Tên trái cây
+            $table->string('category');          // Loại: nhiệt đới, ôn đới, hàn đới
+            $table->decimal('price', 10, 2);     // Giá tiền
+            $table->string('origin')->nullable();// Xuất xứ
+            $table->integer('stock')->default(0);// Số lượng tồn kho
+            $table->timestamps();
+        });
+
+        // Bảng orders - đơn hàng
+        Schema::create('orders', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade'); // Người mua
+            $table->decimal('total_price', 12, 2);                            // Tổng tiền đơn
+            $table->string('status')->default('pending');                     // Trạng thái: pending, completed, cancelled
+            $table->timestamps();
+        });
+
+        // Bảng order_items - chi tiết từng loại trái cây trong đơn hàng
+        Schema::create('order_items', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('order_id')->constrained()->onDelete('cascade'); // Liên kết đến đơn hàng
+            $table->foreignId('fruit_id')->constrained('fruits')->onDelete('cascade'); // Liên kết đến trái cây
+            $table->integer('quantity');        // Số lượng mua
+            $table->decimal('price', 10, 2);    // Giá tại thời điểm mua
+            $table->timestamps();
+        });
+
+        // Nếu bạn muốn giữ bảng password_reset_tokens và sessions thì giữ nguyên hoặc xoá
+        // Dưới đây là ví dụ giữ lại:
+        Schema::create('password_reset_tokens', function (Blueprint $table) {
+            $table->string('email')->primary();
+            $table->string('token');
+            $table->timestamp('created_at')->nullable();
+        });
+
+        Schema::create('sessions', function (Blueprint $table) {
+            $table->string('id')->primary();
+            $table->foreignId('user_id')->nullable()->index();
+            $table->string('ip_address', 45)->nullable();
+            $table->text('user_agent')->nullable();
+            $table->longText('payload');
+            $table->integer('last_activity')->index();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('sessions');
+        Schema::dropIfExists('password_reset_tokens');
+        Schema::dropIfExists('order_items');
+        Schema::dropIfExists('orders');
+        Schema::dropIfExists('fruits');
+        Schema::dropIfExists('users');
+    }
+};
+# User story 9: ORM
+## Miêu tả
+ORM là một kỹ thuật lập trình cho phép bạn làm việc với cơ sở dữ liệu quan hệ (như MySQL, PostgreSQL, SQL Server…) bằng cách sử dụng các đối tượng trong ngôn ngữ lập trình thay vì phải viết các câu lệnh SQL thủ công.
+
+## Thực hiện
+Bước 1: key generate
+php artisam key:generate
+
+@chien23010209 ➜ /workspaces/myWebApp/WebBanTraiCay (main) $ php artisan key:generate
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+
+   INFO  Application key set successfully.  
+Bước 2: migrate
+@chien23010209 ➜ /workspaces/myWebApp/WebBanTraiCay (main) $ php artisan migrate
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+
+   INFO  Nothing to migrate.  
+
+Bước 3: db:seed
+Dữ liệu trong databaseseed
+
+@chien23010209 ➜ /workspaces/myWebApp/WebBanTraiCay (main) $ php artisan db:seed
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+
+   INFO  Seeding database. 
