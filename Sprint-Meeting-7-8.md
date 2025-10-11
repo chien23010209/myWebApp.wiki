@@ -4,51 +4,17 @@ Người dùng hoặc hệ thống client gửi yêu cầu GET đến máy chủ
 
 Code Code (Laravel / PHP)
 routes/api.php
-PHP
-
-use App\Http\Controllers\FruitController;
-
-Route::get('/fruits', [FruitController::class, 'index']); // Đổi từ /books sang /fruits
+<img width="765" height="91" alt="image" src="https://github.com/user-attachments/assets/bca23fbd-3254-480e-9ab7-1a8d84e9d806" />
 app/Http/Controllers/FruitController.php
-PHP
+<img width="671" height="448" alt="image" src="https://github.com/user-attachments/assets/68b9e3e6-57ca-4415-95dd-1dc4281d551d" />
 
-namespace App\Http\Controllers;
-
-use Illuminate\Http\Request;
-use App\Models\Fruit; // Đổi từ Book sang Fruit
-
-class FruitController extends Controller
-{
-    /**
-     * Lấy danh sách tất cả trái cây
-     */
-    public function index(Request $request)
-    {
-        $fruits = Fruit::all();
-        // trả về JSON
-        return response()->json([
-            'success' => true,
-            'data' => $fruits
-        ], 200);
-    }
-}
 app/Models/Fruit.php
-PHP
 
-namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
-class Fruit extends Model // Đổi từ Book sang Fruit
-{
-    // Cấu hình các trường dữ liệu cho trái cây
-    protected $fillable = [
-        'fruitName', 'fruitCode', 'fruitPrice' // Ví dụ các trường mới
-    ];
-}
+<img width="689" height="258" alt="image" src="https://github.com/user-attachments/assets/e618c1c8-8c1c-4655-a916-4af73251f00c" />
 Demo (Trái cây) - Ảnh chụp màn hình mô tả
 <img width="714" height="619" alt="image" src="https://github.com/user-attachments/assets/ce250194-1c5f-4a51-87c4-aedb55ef9e5d" />
-### User Story 14: Restful API Request POST (Tạo mới dữ liệu) 🍊
+### User Story 14: Restful API Request POST (Tạo mới dữ liệu) 
 Mô tả Lý thuyết
 Người dùng hoặc hệ thống client gửi yêu cầu POST đến máy chủ để tạo mới dữ liệu (ví dụ: thêm trái cây mới, đăng ký tài khoản…). Yêu cầu này thường đi kèm body chứa dữ liệu đầu vào (JSON/form-data). Sau khi xử lý thành công, API trả về đối tượng vừa được tạo cùng mã trạng thái 201 (Created) hoặc thông báo lỗi nếu dữ liệu không hợp lệ.
 
