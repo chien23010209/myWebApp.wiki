@@ -2,7 +2,7 @@
 Mô tả Lý thuyết
 Người dùng hoặc hệ thống client gửi yêu cầu GET đến máy chủ để lấy dữ liệu hiện có (ví dụ: danh sách trái cây, người dùng, sản phẩm…). API GET không làm thay đổi dữ liệu trên máy chủ mà chỉ đọc và trả về dữ liệu ở định dạng JSON. Kết quả trả về phụ thuộc vào endpoint – có thể là một danh sách hoặc một đối tượng cụ thể.
 
-Code (Laravel / PHP)
+Code Code (Laravel / PHP)
 routes/api.php
 PHP
 
